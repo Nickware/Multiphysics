@@ -26,7 +26,7 @@ Este documento propone mejoras concretas para que la documentación evolucione d
 
 ### [Analogías entre sistemas dinámicos](../analogy/Readme.md)
 
-- **Alta:** corregir las ecuaciones, la notación vectorial y los errores de formato matemático.
+- **Alta — completado:** se corrigieron las ecuaciones, la notación vectorial, las unidades conceptuales y el formato matemático.
 - **Media:** explicar el ámbito de validez de cada analogía y separar equivalencias exactas de comparaciones pedagógicas.
 - **Baja:** añadir referencias introductorias y ejercicios para comprobar cada correspondencia.
 
