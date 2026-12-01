@@ -1,158 +1,345 @@
-# Comparación de Modelos en Sistemas Dinámicos
+# Analogías entre sistemas dinámicos
 
-## 1. Mecánica Clásica
+Este documento compara conceptos básicos de la mecánica clásica, la mecánica de fluidos y los sistemas eléctricos. Las analogías permiten observar estructuras matemáticas similares, pero no deben interpretarse como identidades físicas universales.
 
-La mecánica clásica se fundamenta en la descripción del movimiento de objetos mediante un conjunto de variables que capturan el estado dinámico del sistema. En el núcleo está la **posición** (x, y, z), que especifica dónde se encuentra un objeto en el espacio en un instante dado. Sin embargo, la posición por sí sola es insuficiente para predecir el comportamiento futuro. Por esa razón introducimos la **velocidad**, definida como la derivada temporal de la posición (v = dx/dt), que nos dice qué tan rápido y en qué dirección se mueve el objeto. Pero incluso la velocidad es constante a menos que algo actúe sobre el objeto. Necesitamos capturar cómo cambia la velocidad, lo que nos lleva a la **aceleración** $(a = dv/dt)$, la derivada segunda de la posición. Finalmente, la **masa** (m) es la propiedad intrínseca del objeto que determina cuánta resistencia presenta al cambio de movimiento.
+## 1. Mecánica clásica
 
-Estas cuatro variables fundamentales convergen en una sola relación matemática que es el corazón de toda la mecánica clásica: la **segunda ley de Newton**, F = ma. Esta ecuación establece que una fuerza aplicada a un objeto de masa m produce una aceleración proporcional. Reescrita en términos de posición, se convierte en la ecuación diferencial $d²x/dt² = F/m$, que relaciona la aceleración (segunda derivada de la posición) con la fuerza que actúa sobre el sistema. Lo profundo de esta formulación es que, una vez conocemos las condiciones iniciales (posición y velocidad en t=0) y la forma funcional de la fuerza $F(x, v, t)$, podemos, en principio, resolver esta ecuación diferencial para obtener $x(t)$ en cualquier momento futuro. Esta es la esencia del **determinismo clásico**: el futuro está completamente especificado por el presente.
+La mecánica clásica describe el movimiento de cuerpos mediante variables de posición, velocidad y aceleración.
 
-Pero la mecánica clásica no vive sólo de ecuaciones de movimiento diferenciales. Coexiste con leyes de **conservación** que emergen de simetrías profundas. La conservación de la energía, $E = ½mv² + U(x) = constante$, expresa que la energía cinética (½mv²) y la energía potencial (U) se intercambian, pero su suma permanece invariante. Esta ley reduce el problema: en lugar de resolver la ecuación diferencial completa, a menudo podemos obtener información valiosa limitándonos a superficies de energía constante en el espacio de estados. De igual modo, la conservación del momento lineal $p = mv$ nos dice que en ausencia de fuerzas externas, la cantidad de movimiento total de un sistema aislado se preserva.
+Para una partícula en una dimensión:
 
-Estas características matemáticas tienen consecuencias físicas profundas. La **reversibilidad temporal** es quizás la más sorprendente: las ecuaciones de Newton son simétricas bajo la transformación $t → −t. Si$ registraras una película del movimiento planetario y la reprodujeras hacia atrás, violaría ninguna ley física; los planetas simplemente recorrerían sus órbitas en sentido inverso. En contraste con sistemas disipativos (que estudiaremos en fluidos), la mecánica clásica conservadora permite un viaje temporal conceptual en cualquier dirección.
+- **Posición:** $x(t)$
+- **Velocidad:** $v(t)=\dot{x}(t)=\dfrac{dx}{dt}$
+- **Aceleración:** $a(t)=\dot{v}(t)=\ddot{x}(t)=\dfrac{d^{2}x}{dt^{2}}$
 
-El **espacio de fases** es la arena natural donde ocurre toda esta dinámica. En lugar de pensar en trayectorias x(t) evolucionar en el tiempo, podemos visualizar la historia completa de un sistema como una trayectoria única en un espacio abstracto cuyas coordenadas son la posición y el momento (o velocidad). Un punto en este espacio especifica completamente el estado del sistema en un instante; una curva en el espacio de fases es la historia entera. Los conservadores (energía, momento) corresponden a restricciones en este espacio: trazan superficies o variedades invariantes por las que circulan las trayectorias. Esta perspectiva geométrica es poderosa porque permite técnicas de análisis de estabilidad, caos y bifurcación.
+En tres dimensiones, la posición y la velocidad son vectores:
 
-Las **aplicaciones de la mecánica clásica** son casi tan variadas como el universo observable, pero caen en categorías reconocibles. Los **osciladores** (péndulos, masas en resortes, sistemas vibratorios) son quizás los más ubiquitous; sus ecuaciones diferenciales tienen formas estándar cuyas soluciones son funciones trigonométricas o exponenciales amortiguadas. Los **sistemas orbitales** —planetas alrededor del sol, satélites alrededor de la Tierra, estrellas en galaxias— operan bajo fuerzas gravitatorias que siguen leyes de inverso cuadrado, generando órbitas elípticas, parabólicas o hiperbólicas cuyos parámetros están completamente determinados por la energía total y el momento angular. Los **problemas de colisiones** aprovechan conservación de momento y energía para predecir cómo se redistribuyen las velocidades cuando dos objetos chocan, sin necesidad de entender los detalles microscópicos de la colisión misma. Finalmente, la **dinámica de sistemas mecánicos** compleja —robots, máquinas, estructuras— generaliza estas ideas a múltiples cuerpos, restricciones holonómicas y fuerzas no conservativas, formando la base de la ingeniería clásica.
+$$
+\mathbf{x}(t)=
+\begin{bmatrix}
+x_{1}(t)\\
+x_{2}(t)\\
+x_{3}(t)
+\end{bmatrix},
+\qquad
+\mathbf{v}(t)=\dot{\mathbf{x}}(t),
+\qquad
+\mathbf{a}(t)=\dot{\mathbf{v}}(t)=\ddot{\mathbf{x}}(t).
+$$
 
-Lo que une todo esto es una visión del mundo en la que el movimiento es predecible, reversible en tiempo, y gobernado por relaciones matemáticas cerradas. Este marco, desarrollado desde Newton hasta Hamilton y Lagrange, permanece como el fundamento sobre el cual se construyen casi todas las otras ramas de la física clásica.
+### Segunda ley de Newton
 
-### Variables Fundamentales
-- **Posición** $(x, y, z)$: Ubicación en el espacio
-- **Velocidad** $(v)$: Derivada temporal de la posición
-- **Aceleración** $(a)$: Derivada temporal de la velocidad
-- **Masa** $(m)$: propiedad intrínseca del objeto
-- **Fuerza** $(F)$: Agente de cambio del movimiento
+Para una masa constante $m$, la segunda ley de Newton es:
 
-### Ecuaciones Principales
-- **Segunda Ley de Newton**: $F = ma$
-- **Ecuación de movimiento**: $d²x/dt² = F(x,ẋ,t)/m$
-- **Conservación de energía**: $E = ½mv² + U(x)$
-- **Conservación de momento**: $p = mv$
+$$
+\mathbf{F}(\mathbf{x},\dot{\mathbf{x}},t)
+=
+m\mathbf{a}
+=
+m\ddot{\mathbf{x}}.
+$$
 
-### Características del Sistema
-- **Determinista**: Estado futuro completamente determinado por condiciones iniciales
-- **Reversible**: Las ecuaciones son simétricas en el tiempo
-- **Espacio de fases**: coordenadas (posición, momento)
-- **Grados de libertad**: Típicamente $3N$ para $N$ partículas
+Por tanto, la ecuación de movimiento puede escribirse como:
 
-### Aplicaciones Típicas
-- Péndulos y osciladores
-- Sistemas planetarios
-- Colisiones de partículas
-- Sistemas mecánicos complejos
+$$
+\ddot{\mathbf{x}}
+=
+\frac{1}{m}
+\mathbf{F}(\mathbf{x},\dot{\mathbf{x}},t).
+$$
 
----
+Para conocer una trayectoria se necesitan las condiciones iniciales:
 
-## 2. Mecánica de Fluidos
+$$
+\mathbf{x}(t_0)=\mathbf{x}_0,
+\qquad
+\dot{\mathbf{x}}(t_0)=\mathbf{v}_0.
+$$
 
-### Variables Fundamentales
-- **Densidad** (ρ): Masa por unidad de volumen
-- **Velocidad del fluido** $(\overrightarrow{v})$: Campo vectorial de velocidades
-- **Presión** (P): Fuerza normal por unidad de área
-- **Viscosidad** (μ): Resistencia interna al flujo
-- **Temperatura** (T): Estado térmico del fluido
+### Sistema masa-resorte-amortiguador
 
-### Ecuaciones Principales
-- **Ecuación de continuidad**: $∂ρ/∂t + ∇·(ρ\overrightarrow{v}) = 0$
-- **Ecuaciones de Navier-Stokes**: $ρ(∂\overrightarrow{v}/∂t + v\overrightarrow{v}·∇\overrightarrow{v}) = -∇P + μ∇²\overrightarrow{v} + ρ\overrightarrow{g}$
-- **Ecuación de Bernoulli**: P + ½ρv² + ρgh = constante
-- **Ecuación de estado**: P = ρRT (gases ideales)
+Para un movimiento lineal con posición $x$, rigidez $k$, amortiguamiento viscoso $c$ y fuerza externa $f(t)$:
 
-### Características del Sistema
-- **Campos continuos**: Variables definidas en cada punto del espacio
-- **No linealidad**: Término convectivo $(\overrightarrow{v}·∇\overrightarrow{v})$ introduce complejidad
-- **Múltiples escalas**: Desde molecular hasta macroscópica
-- **Disipación**: Irreversibilidad por viscosidad
+$$
+m\ddot{x}+c\dot{x}+kx=f(t).
+$$
 
-### Aplicaciones Típicas
-- Flujo en tuberías y canales
-- Aerodinámica y hidrodinámica
-- Meteorología y oceanografía
-- Turbulencia y mezcla
+Las constantes físicas determinan la respuesta:
 
----
+$$
+\omega_n=\sqrt{\frac{k}{m}},
+\qquad
+\zeta=\frac{c}{2\sqrt{km}}.
+$$
 
-## 3. Sistemas Eléctricos
+### Variables fundamentales
 
-### Variables Fundamentales
-- **Corriente** (I): Flujo de carga eléctrica
-- **Voltaje** (V): Diferencia de potencial eléctrico
-- **Resistencia** (R): Oposición al flujo de corriente
-- **Capacitancia** (C): Capacidad de almacenar carga
-- **Inductancia** (L): Oposición al cambio de corriente
+- **Posición:** $\mathbf{x}$, ubicación de la masa.
+- **Velocidad:** $\mathbf{v}=\dot{\mathbf{x}}$, variación de posición.
+- **Aceleración:** $\mathbf{a}=\dot{\mathbf{v}}$, variación de velocidad.
+- **Masa:** $m$, inercia lineal.
+- **Fuerza:** $\mathbf{F}$, agente que modifica el movimiento.
 
-### Ecuaciones Principales
-- **Ley de Ohm**: V = IR
-- **Leyes de Kirchhoff**: 
-  - $ΣI = 0$ (nodos)
-  - $ΣV = 0$ (mallas)
-- **Ecuaciones diferenciales**:
-  - Capacitor: $I = C(dV/dt)$
-  - Inductor: $V = L(dI/dt)$
+### Energía y momento
 
-### Características del Sistema
-- **Linealidad**: La mayoría de componentes básicos son lineales
-- **Superposición**: Válida para sistemas lineales
-- **Respuesta transitoria y permanente**: Comportamiento temporal característico
-- **Impedancia compleja**: Representación en dominio frecuencial
+La energía mecánica de una partícula conservativa es:
 
-### Aplicaciones Típicas
-- Circuitos RC, RL, RLC
-- Filtros y amplificadores
-- Sistemas de control eléctrico
-- Redes de distribución eléctrica
+$$
+E=T+U
+=
+\frac{1}{2}m\lVert \mathbf{v}\rVert^2+U(\mathbf{x}),
+$$
 
----
+donde $T$ es la energía cinética y $U$ es la energía potencial. Si no existen fuerzas disipativas ni externas, $dE/dt=0$.
 
-## Análisis Comparativo
+El momento lineal es:
 
-### Similitudes Matemáticas
+$$
+\mathbf{p}=m\mathbf{v}.
+$$
 
-| Aspecto | Mecánica Clásica | Mecánica de Fluidos | Sistemas Eléctricos |
-|---------|------------------|---------------------|---------------------|
-| **Ecuación tipo** | $F = ma$ | $ρ(Dv/Dt) = -∇P + F$ | $L(dI/dt) + RI = V$ |
-| **Variable de estado** | Posición/velocidad | Velocidad/presión | Corriente/voltaje |
-| **Principio de conservación** | Energía/momento | Masa/energía/momento | Energía/carga |
-| **Respuesta temporal** | Segunda derivada | Derivadas parciales | Primera derivada |
+En un sistema aislado, el momento total se conserva.
 
-### Diferencias Fundamentales
+## 2. Mecánica de fluidos
 
-#### Naturaleza del Sistema
-- **Mecánica clásica**: Sistemas de partículas discretas
-- **Mecánica de fluidos**: Medios continuos
-- **Sistemas eléctricos**: Redes de componentes discretos
+En un flujo se describen campos que se definen en cada punto y en cada instante. Por ejemplo, la velocidad es un campo vectorial:
 
-#### Complejidad Matemática
-- **Mecánica clásica**: EDOs, generalmente solubles analíticamente
-- **Mecánica de fluidos**: EDPs no lineales, requieren métodos numéricos
-- **Sistemas eléctricos**: EDOs lineales, métodos de transformada
+$$
+\mathbf{v}=\mathbf{v}(\mathbf{x},t).
+$$
 
-#### Predictibilidad
-- **Mecánica clásica**: Altamente determinista (excepto sistemas caóticos)
-- **Mecánica de fluidos**: Determinista pero computacionalmente complejo
-- **Sistemas eléctricos**: Muy predecible para sistemas lineales
+### Variables fundamentales
 
-### Analogías Entre Sistemas
+- **Densidad:** $\rho(\mathbf{x},t)$.
+- **Velocidad:** $\mathbf{v}(\mathbf{x},t)$.
+- **Presión:** $p(\mathbf{x},t)$.
+- **Viscosidad dinámica:** $\mu$.
+- **Temperatura:** $T(\mathbf{x},t)$.
 
-| Mecánica | Fluidos | Eléctrico |
-|----------|---------|-----------|
-| Fuerza $(F) | Gradiente de presión $(∇P)$ | Voltaje $(V)$ |
-| Masa $(m)$ | Densidad × volumen $(ρV)$ | Inductancia $(L)$ |
-| Velocidad $(v)$ | Velocidad del fluido $(v⃗)$ | Corriente $(I)$ |
-| Fricción | Viscosidad $(μ)$ | Resistencia $(R)$ |
-| Elasticidad | Compresibilidad | Capacitancia $(C)$ |
+### Conservación de masa
 
-### Métodos de Análisis Comunes
+Para un fluido con densidad variable, la ecuación de continuidad es:
 
-1. **Análisis dimensional**: Verificación de consistencia en las tres áreas
-2. **Métodos variacionales**: Principios de mínima acción
-3. **Análisis de estabilidad**: Estudio de perturbaciones pequeñas
-4. **Teoría de control**: Aplicable a los tres sistemas
-5. **Simulación numérica**: CFD, integración de EDOs, SPICE
+$$
+\frac{\partial\rho}{\partial t}
++
+\nabla\cdot(\rho\mathbf{v})
+=
+0.
+$$
 
-### Aplicaciones Interdisciplinarias
+Para un flujo incompresible de densidad constante:
 
-- **Biomecánica**: Combina mecánica clásica y fluidos
-- **Electrohidrodinámica**: Interacción fluidos-electricidad
-- **Mecatrónica**: Integración mecánica-eléctrica
-- **Sistemas micro-electro-mecánicos (MEMS)**: Los tres dominios a escala microscópica
+$$
+\nabla\cdot\mathbf{v}=0.
+$$
+
+### Ecuaciones de Navier-Stokes
+
+Para un fluido newtoniano incompresible:
+
+$$
+\rho
+\left(
+\frac{\partial\mathbf{v}}{\partial t}
++
+\mathbf{v}\cdot\nabla\mathbf{v}
+\right)
+=
+-\nabla p
++
+\mu\nabla^2\mathbf{v}
++
+\rho\mathbf{g}.
+$$
+
+El término convectivo $\mathbf{v}\cdot\nabla\mathbf{v}$ hace que las ecuaciones sean no lineales.
+
+### Bernoulli
+
+La ecuación de Bernoulli:
+
+$$
+p+\frac{1}{2}\rho v^2+\rho gz=C
+$$
+
+se aplica bajo supuestos específicos a lo largo de una línea de corriente: flujo estable, incompresible y sin pérdida viscosa. No debe usarse como una ecuación general para una estela, un flujo separado o un proceso turbulento.
+
+Para gases ideales se usa, si corresponde, la ecuación de estado:
+
+$$
+p=\rho R T.
+$$
+
+## 3. Sistemas eléctricos
+
+### Variables fundamentales
+
+- **Carga:** $q(t)$.
+- **Corriente:** $i(t)=dq/dt$.
+- **Voltaje:** $v(t)$.
+- **Resistencia:** $R$.
+- **Capacitancia:** $C$.
+- **Inductancia:** $L$.
+
+El nombre $v$ representa aquí el voltaje. En ecuaciones que incluyen velocidad mecánica o velocidad de fluido conviene usar nombres inequívocos, como $u(t)$ para el voltaje o $\mathbf{v}$ para la velocidad.
+
+### Ley de Ohm
+
+Para una resistencia lineal:
+
+$$
+u(t)=R\,i(t).
+$$
+
+### Leyes de Kirchhoff
+
+En un nodo:
+
+$$
+\sum_k i_k=0.
+$$
+
+En una malla:
+
+$$
+\sum_k u_k=0.
+$$
+
+Los signos deben escogerse consistentemente según la orientación de las ramas.
+
+### Capacitor e inductor
+
+Para un capacitor ideal:
+
+$$
+i(t)=C\frac{du_C(t)}{dt},
+\qquad
+u_C(t)=u_C(t_0)+\frac{1}{C}\int_{t_0}^{t}i(\tau)\,d\tau.
+$$
+
+Para un inductor ideal:
+
+$$
+u_L(t)=L\frac{di(t)}{dt},
+\qquad
+i(t)=i(t_0)+\frac{1}{L}\int_{t_0}^{t}u_L(\tau)\,d\tau.
+$$
+
+### Circuito RLC serie
+
+Aplicando la ley de Kirchhoff a una malla con inductancia $L$, resistencia $R$, capacitancia $C$ y fuente $u_s(t)$:
+
+$$
+L\frac{di}{dt}+Ri+\frac{q}{C}=u_s(t).
+$$
+
+Como $i=dq/dt$, también puede escribirse:
+
+$$
+L\ddot{q}+R\dot{q}+\frac{1}{C}q=u_s(t).
+$$
+
+Si se usa el voltaje del capacitor $u_C=q/C$ como variable:
+
+$$
+LC\ddot{u}_C+RC\dot{u}_C+u_C=u_s(t).
+$$
+
+## 4. Comparación estructural
+
+### Analogía fuerza-voltaje
+
+En una analogía fuerza-voltaje, la fuerza mecánica se relaciona con el voltaje eléctrico y la velocidad mecánica con la corriente eléctrica:
+
+| Mecánica | Eléctrico |
+|---|---|
+| Fuerza $f(t)$ | Voltaje aplicado $u(t)$ |
+| Masa $m$ | Inductancia $L$ |
+| Amortiguamiento viscoso $c$ | Resistencia $R$ |
+| Rigidez $k$ | Inverso de la capacitancia $1/C$ |
+| Velocidad $\dot{x}(t)$ | Corriente $i(t)$ |
+| Desplazamiento $x(t)$ | Carga $q(t)$ |
+
+Con esta selección, la ecuación mecánica:
+
+$$
+m\ddot{x}+c\dot{x}+kx=f(t)
+$$
+
+tiene la forma eléctrica:
+
+$$
+L\ddot{q}+R\dot{q}+\frac{1}{C}q=u_s(t).
+$$
+
+La correspondencia es:
+
+$$
+L\leftrightarrow m,
+\qquad
+R\leftrightarrow c,
+\qquad
+\frac{1}{C}\leftrightarrow k,
+\qquad
+i=\dot{q}\leftrightarrow \dot{x}.
+$$
+
+Esta analogía es exacta a nivel de ecuaciones para componentes lineales. No significa que una masa sea literalmente una bobina ni que la rigidez sea una propiedad eléctrica.
+
+### Analogía fuerza-corriente
+
+También existe una analogía fuerza-corriente. En ella se invierten las correspondencias de voltaje y corriente, junto con las relaciones de impedancia. Debe declararse explícitamente cuál de las dos convenciones se utiliza, porque mezclar ambas produce ecuaciones incorrectas.
+
+## 5. Comparación con fluidos
+
+Los fluidos comparten el lenguaje de balance y disipación, pero no forman una analogía eléctrica directa sin construir variables equivalentes.
+
+| Aspecto | Mecánica clásica | Mecánica de fluidos | Sistemas eléctricos |
+|---|---|---|---|
+| Variable de flujo o movimiento | Velocidad $\dot{\mathbf{x}}$ | Campo de velocidad $\mathbf{v}$ | Corriente $i$ |
+| Esfuerzo o excitación | Fuerza $\mathbf{F}$ | Gradiente de presión $-\nabla p$ | Voltaje $u$ |
+| Inercia | Masa $m$ | Densidad y volumen $\rho V$ | Inductancia $L$ |
+| Disipación | Amortiguamiento $c$ | Viscosidad $\mu$ | Resistencia $R$ |
+| Almacenamiento acumulativo | Elasticidad $k$ | Compresibilidad $1/K$ | Capacitancia $C$ |
+
+En un elemento diferencial, el carácter continuo de los fluidos introduce campos, derivadas parciales y condiciones de contorno. Una analogía eléctrica reducida solo representa parte del comportamiento e requiere que se indiquen sus límites.
+
+## 6. Alcance de las analogías
+
+Las correspondencias siguientes son útiles como analogías pedagógicas:
+
+- Fuerza y diferencia de potencial.
+- Velocidad y corriente.
+- Masa o densidad inercial y inductancia.
+- Fricción o viscosidad y resistencia.
+- Elasticidad o compresibilidad y capacitancia.
+
+Estas equivalencias son válidas cuando las ecuaciones adoptadas tienen la misma estructura matemática y las mismas variables normalizadas.
+
+No son válidas como afirmaciones físicas generales si omiten alguno de estos aspectos:
+
+- dependencia espacial o temporal;
+- no linealidad;
+- disipación;
+- almacenamiento de energía;
+- condiciones iniciales;
+- condiciones de contorno;
+- acoplamiento entre variables;
+- dimensiones y unidades.
+
+## 7. Métodos comunes
+
+- **Análisis dimensional:** comprobación de consistencia mediante unidades.
+- **Transformada de Laplace:** resolución de sistemas lineales invariantes.
+- **Análisis variacional:** formulación mediante energía y acción.
+- **Análisis de estabilidad:** estudio de perturbaciones alrededor de estados de equilibrio.
+- **Teoría de control:** realimentación, observadores y reguladores.
+- **Simulación numérica:** integración de ecuaciones diferenciales, CFD y simuladores de circuitos.
+
+## 8. Aplicaciones interdisciplinarias
+
+- Biomecánica: combinación de dinámica de cuerpos y mecánica de fluidos.
+- Electrohidrodinámica: interacción entre campos eléctricos y movimiento de fluidos.
+- Mecatrónica: integración de sistemas mecánicos, eléctricos y de control.
+- MEMS: interacción de mecánica, electricidad y fluidos a escalas pequeñas.
