@@ -1,5 +1,9 @@
 # Perspectivas de mejora por proyecto
 
+## Diseño de la evolución del repositorio
+
+- [Suite unificada y colección ejecutable](suite-unificada.md): visión arquitectónica, contrato de proyectos, estados de madurez, validación, integración continua y hoja de ruta.
+
 Este documento propone mejoras concretas para que la documentación evolucione desde apuntes y propuestas metodológicas hacia proyectos reproducibles. La prioridad sugerida es:
 
 - **Alta:** necesaria para poder ejecutar, interpretar o verificar el contenido.
@@ -10,13 +14,13 @@ Este documento propone mejoras concretas para que la documentación evolucione d
 
 ### [Aerodinámica](../aerodynamics/Readme.md)
 
-- **Alta:** añadir una ruta de aprendizaje y enlazar los casos CFD relacionados.
+- **Alta — completado:** se añadió una ruta de aprendizaje progresiva y enlaces entre la teoría, el contexto físico y los dos casos CFD.
 - **Media:** sustituir enlaces heterogéneos por referencias bibliográficas estables y verificables.
 - **Media:** incorporar ejemplos cuantitativos, como número de Reynolds, coeficientes de sustentación y arrastre.
 
 ### [Física del efecto de succión y turbulencias](../aerodynamics/physics/Readme.md)
 
-- **Alta:** distinguir con precisión entre presión, estela, separación y el uso simplificado del término “efecto Venturi”.
+- **Alta — completado:** se diferenciaron presión, estela, separación y el uso simplificado del término “efecto Venturi”.
 - **Alta:** justificar las recomendaciones de seguridad con normativa o estudios identificables.
 - **Media:** añadir un esquema del flujo y definir las magnitudes que luego se usarán en los casos CFD.
 
