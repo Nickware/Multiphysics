@@ -1,5 +1,7 @@
 # Efectos aerodinámicos de las llantas de un camión Kenworth sobre un ciclista
 
+> **Ruta de aprendizaje:** [Aerodinámica](../Readme.md) → [Contexto físico](../physics/Readme.md) → **Metodología CFD** → [Distancia segura](../case_2/Readme.md)
+
 Simular los efectos aerodinámicos de las llantas de un camión Kenworth sobre un ciclista es un desafío complejo de **multifísica** que se aborda principalmente mediante la **Mecánica de Fluidos Computacional (CFD)**, acoplada a un análisis de dinámica de cuerpos rígidos o elementos finitos para el ciclista.
 
 Aquí se detalla la metodología, las herramientas y el enfoque necesario:

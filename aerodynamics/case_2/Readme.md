@@ -1,5 +1,7 @@
 # Dinámica de un ciclista
 
+> **Ruta de aprendizaje:** [Aerodinámica](../Readme.md) → [Contexto físico](../physics/Readme.md) → [Metodología CFD](../case_1/Readme.md) → **Evaluación de distancia segura**
+
 Este abordaje requiere establecer **criterios de estabilidad o seguridad** para un ciclista. Este estudio aerodinámico (CFD) no solo debe simular el flujo, sino que debe acoplarse a un modelo de la **dinámica del ciclista** para determinar qué distancia es necesaria para que las fuerzas de aire sean manejables.
 
 A continuación, se describe la metodología para un estudio aerodinámico que busca determinar estas distancias límite, aplicable tanto a la distancia berma-vía como a la distancia camión-ciclista.

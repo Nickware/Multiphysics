@@ -1,5 +1,7 @@
 # Efecto de succión y las turbulencias generadas por el flujo de aire.
 
+> **Ruta de aprendizaje:** [Aerodinámica](../Readme.md) → **Contexto físico** → [Caso CFD: camión sobre ciclista](../case_1/Readme.md) → [Caso CFD: distancia segura](../case_2/Readme.md)
+
 Existen efectos aerodinámicos que generan las ruedas de un camión grande (kenworth) por ejemplo, el aire de las llantas pueden afectar el equilibrio de un ciclista. Por ejemplo en vehículos grandes, como un camión Kenworth, estos efectos generan importantes fenómenos aerodinámicos a su alrededor que pueden **afectar seriamente el equilibrio y la estabilidad** de un ciclista que transita cerca a vehículos de gran envergadura.
 
 El efecto más peligroso y comúnmente citado no proviene solo de las ruedas, sino de la interacción de la enorme carrocería del camión con el aire. Este fenómeno se conoce popularmente como **Efecto Venturi** o, de manera más precisa, como el **efecto de succión y las turbulencias** generadas por el flujo de aire.

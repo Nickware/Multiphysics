@@ -1,6 +1,45 @@
 # Aerodinamica
 
 La aerodinámica es la rama de la mecánica de fluidos que estudia cómo se mueve el aire y cómo interactúa con los cuerpos que atraviesan ese aire. En términos simples, explica por qué un avión vuela, por qué un carro puede ser más eficiente o por qué ciertos diseños ofrecen menos resistencia al viento. [definicion](https://definicion.de/aerodinamica/)
+
+## Ruta de aprendizaje
+
+Esta ruta organiza el material disponible desde los conceptos iniciales hasta la aplicación de CFD y el análisis de estabilidad. Se recomienda completarla en el orden indicado:
+
+| Etapa | Objetivo | Contenido |
+|---|---|---|
+| 1. Fundamentos | Comprender fuerza, presión, resistencia, sustentación y separación del flujo. | Las secciones [Ideas clave](#ideas-clave) y [Por qué importa](#por-qué-importa) de esta página. |
+| 2. Contexto físico | Diferenciar empuje, succión, estela y turbulencia sin atribuir todos los fenómenos al principio de Bernoulli. | [Física del efecto de succión y turbulencias](physics/Readme.md). |
+| 3. Planteamiento CFD | Conocer la geometría, el dominio, el mallado, el solver y el acoplamiento con un modelo dinámico. | [Caso 1: efectos aerodinámicos de un camión sobre un ciclista](case_1/Readme.md). |
+| 4. Evaluación de seguridad | Aplicar un barrido paramétrico de distancias y definir criterios de estabilidad. | [Caso 2: dinámica y distancia segura para un ciclista](case_2/Readme.md). |
+| 5. Profundización | Seleccionar referencias según el objetivo: perfiles, aeronaves, mecánica de fluidos o diseño aplicado. | [Textos de referencia](#textos-de-referencia) y [Según tu objetivo](#según-tu-objetivo). |
+
+### Conocimientos previos recomendados
+
+- Cálculo diferencial y ecuaciones de conservación.
+- Conceptos básicos de mecánica de fluidos: presión, velocidad, viscosidad y número de Reynolds.
+- Álgebra vectorial y cálculo de fuerzas y momentos.
+- Conceptos elementales de dinámica de cuerpos rígidos.
+- Nociones de discretización, mallas y análisis numérico.
+
+### Casos CFD relacionados
+
+Los dos casos de este directorio forman una secuencia aplicada:
+
+1. **[Efectos aerodinámicos de las llantas de un camión sobre un ciclista](case_1/Readme.md)**
+
+   Presenta el flujo de trabajo completo: geometría, dominio, mallado, configuración OpenFOAM, fuerzas sobre el ciclista y acoplamiento con la dinámica.
+
+2. **[Distancia segura y estabilidad de un ciclista](case_2/Readme.md)**
+
+   Extiende el planteamiento mediante una parametrización de distancias y un criterio para determinar cuándo la fuerza lateral se considera manejable.
+
+La documentación de ambos casos describe la metodología propuesta, pero todavía no incluye geometrías, configuraciones, mallas ni resultados de simulación completos. Por tanto, deben clasificarse actualmente como casos de estudio en desarrollo y no como simulaciones reproducibles.
+
+### Resultado esperado de la ruta
+
+Al terminar esta ruta, el lector debe poder explicar la diferencia entre presión, fuerza aerodinámica y estabilidad; identificar las entradas de una simulación CFD; reconocer dónde aplicar refinamiento de malla; interpretar fuerzas laterales; y proponer una matriz de casos con separación, velocidad y ángulo de adelantamiento.
+
 ## Ideas clave
 - **Resistencia del aire:** es la fuerza que se opone al movimiento de un cuerpo en el aire. [definicion](https://definicion.de/aerodinamica/)
 - **Sustentación:** en aeronaves, es la fuerza que ayuda a mantener el vuelo. [youtube](https://www.youtube.com/watch?v=499_QIA2Unw)
